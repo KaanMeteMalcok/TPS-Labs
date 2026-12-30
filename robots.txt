@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kaanmetemalcok.github.io/TPS-Labs/sitemap.xml

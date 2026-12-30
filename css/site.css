@@ -133,12 +133,14 @@ td i{display:block;height:3px;margin-top:6px;background:linear-gradient(90deg,va
   @keyframes line{from{opacity:0;transform:translateY(.45em);clip-path:inset(0 0 100% 0)}to{clip-path:inset(-20% -5% -20% -5%)}}
   .js .hero-cube{animation:cube 1.8s var(--ease) both}@keyframes cube{from{opacity:0}}
   .js [data-reveal].wait{opacity:0;translate:0 26px}.js [data-reveal]{transition:opacity .9s var(--ease),translate .9s var(--ease),border-color .5s,box-shadow .5s}
-  .word-in{transition:opacity .7s}.word-in.wait{opacity:.28}
+  .word-in{transition:opacity .7s}.word-in.wait{opacity:.55}
   ::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
 }
 @media(prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 /* ---- tablet, phone ---- */
+.lost{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw;min-height:calc(100svh - 64px);max-width:1520px;margin:auto;padding:40px var(--gut)}.lost h1{margin:14px 0 18px;font-size:clamp(32px,3.8vw,60px)}.lost p{color:var(--soft)}.lost .eyebrow{color:var(--accent)}.ways{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin-top:30px}.lost .button{color:var(--bg)}.lost .link{color:var(--text)}
+@media(max-width:720px){.lost{grid-template-columns:1fr;gap:12px;align-content:center;padding-bottom:64px}.lost img{width:min(78vw,320px);margin:auto}}
 @media(max-width:1020px){.faces{grid-template-columns:minmax(0,640px);justify-content:center}.front .word{font-size:clamp(39px,11.76vw,77px)}.velvet .front .word,.apex .front .word{font-size:clamp(35px,10.08vw,71px)}.momentum .front .word{font-size:clamp(34px,9.74vw,71px)}.back .word{font-size:clamp(32px,6.72vw,45px)}}
 @media(max-width:760px){
   .hero{align-items:end;min-height:min(100svh,900px);padding-bottom:44px}.hero-cube{max-width:none;width:min(112vw,100svh - 380px);right:auto;left:50%;margin:0 0 0 calc(min(112vw,100svh - 380px)*-.5);top:58px}.glow{background:radial-gradient(70% 38% at 50% 40%,var(--glow1),var(--glow2) 50%,var(--glow0))}.hero-text{max-width:none}.hero p{margin:16px 0 22px}

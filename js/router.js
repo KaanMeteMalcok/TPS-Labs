@@ -24,6 +24,8 @@ async function show({ page, setup }, back) {
       main().replaceWith(document.adoptNode(doc.querySelector('main')));
       document.title = doc.title;
       document.querySelector('meta[name=description]').content = doc.querySelector('meta[name=description]').content;
+      const canon = document.querySelector('link[rel=canonical]'), next = doc.querySelector('link[rel=canonical]');
+      if (canon && next) canon.href = next.href;
       for (const a of document.querySelectorAll('.top nav a')) a.getAttribute('href') === `${page}.html` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
       if (!back) scrollTo({ top: 0, behavior: 'instant' });
       enhance();
@@ -46,6 +48,7 @@ function go(href) {
 
 export function startRouter(fn) {
   enhance = fn;
+  if (current() === '404') return; // plain links there: its address can be any depth
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]');
     if (e.target.matches('dialog')) return void go('setups.html');
