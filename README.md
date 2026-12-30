@@ -18,7 +18,11 @@ Karakter odaklı speedcube setup'ları üreten küp tuning atölyesi TPS Lab'in 
 
 - `index.html`: ana sayfa ve Signature Series tanıtımı
 - `setups.html`: setup kartları, profil karşılaştırması ve filtreler
+- `bakim.html`: bakım rehberi (alışma süresi, bakım aralıkları, temizlik, yağ yenileme)
+- `hizmet.html`: hizmet ve süreç (kabul edilen küpler, kargo, elden teslim, ödeme)
 - `philosophy.html`: Hassasiyet, Deney, Performans, Evrim
+- `sss.html`: sık sorulan sorular ve iletişim
+- `istek.html`: setup istek formu (ziyaretçinin e-posta uygulamasında hazır mesaj açar)
 - `404.html`: bulunamayan sayfa
 
 ## Özellikler
@@ -34,7 +38,7 @@ Karakter odaklı speedcube setup'ları üreten küp tuning atölyesi TPS Lab'in 
 
 ```
 css/     site.css (tema değişkenleri ve tüm stiller)
-js/      site.js (giriş), router.js, filters.js, motion.js, mode.js
+js/      site.js (giriş), router.js, filters.js, motion.js, mode.js, request.js
 img/     küp görselleri, ikonlar, art/ ve og/ klasörleri
 fonts/   Satoshi ve Rajdhani
 ```
