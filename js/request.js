@@ -3,7 +3,7 @@ export function initRequest() {
   const form = document.getElementById('request');
   if (!form) return;
   const pic = document.getElementById('pick'), sent = document.getElementById('sent'), copy = document.getElementById('copy'), first = pic.getAttribute('src');
-  const text = () => ['Ad', 'Küp', 'Setup', 'Teslim', 'Not'].map(k => [k, String(new FormData(form).get(k) || '').trim()]).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n');
+  const text = () => ['Ad', 'Küp', 'Setup', 'Not'].map(k => [k, String(new FormData(form).get(k) || '').trim()]).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\n');
   const show = () => { const id = form.querySelector('[name=Setup]:checked + span > b')?.className; pic.src = id ? `img/${id}.webp` : first; };
   form.addEventListener('change', show);
   form.addEventListener('submit', e => {

@@ -3,7 +3,7 @@ import { startRouter } from './router.js?v=ce1ff89e';
 import { initFilters } from './filters.js?v=c0689015';
 import { initMotion } from './motion.js?v=6b1233d2';
 import { initMode } from './mode.js?v=4ae2eebf';
-import { initRequest } from './request.js?v=01082016';
+import { initRequest } from './request.js?v=d16b5cab';
 
 const enhance = () => { initFilters(); initMotion(); initRequest(); };
 initMode();
