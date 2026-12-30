@@ -1,7 +1,7 @@
-// Soft navigation between the three pages, plus deep links to setup dialogs (setups.html#velvet).
+// Soft navigation between the pages, plus deep links to setup dialogs (setups.html#velvet).
 // Inside a sandboxed preview only the hash can change, so the page name goes there instead.
 const embedded = location.origin === 'null' || !!window.claude || /claude/.test(location.hostname);
-const PAGES = ['index', 'setups', 'philosophy'], SETUPS = ['apex', 'momentum', 'velvet', 'forge', 'drift'];
+const PAGES = ['index', 'setups', 'bakim', 'hizmet', 'philosophy', 'sss', 'istek'], SETUPS = ['apex', 'momentum', 'velvet', 'forge', 'drift'];
 const base = new URL('.', document.baseURI).href;
 let enhance, wasSetup = false;
 
@@ -11,11 +11,12 @@ const current = () => main().dataset.page;
 function parse(href) {
   const u = new URL(href, base), hash = u.hash.slice(1), file = u.pathname.split('/').pop().replace('.html', '') || 'index';
   if (embedded && PAGES.includes(hash)) return { page: hash };
+  if (file === 'istek') return { page: file, pick: SETUPS.includes(hash) ? hash : '' };
   if (SETUPS.includes(hash)) return { page: 'setups', setup: hash };
   return { page: PAGES.includes(file) ? file : 'index' };
 }
 
-async function show({ page, setup }, back) {
+async function show({ page, setup, pick }, back) {
   if (page !== current()) {
     const res = await fetch(`${base}${page}.html`);
     if (!res.ok) throw new Error(res.status);
@@ -33,6 +34,7 @@ async function show({ page, setup }, back) {
     };
     if (document.startViewTransition && !setup) await document.startViewTransition(swap).updateCallbackDone; else swap();
   }
+  if (pick) document.getElementById('request')?.pick(pick);
   for (const d of document.querySelectorAll('dialog[open]')) if (d.id !== setup) d.close();
   const dialog = setup && document.getElementById(setup);
   if (dialog && !dialog.open) { dialog.showModal(); dialog.scrollTop = 0; }
@@ -41,7 +43,7 @@ async function show({ page, setup }, back) {
 }
 
 function go(href) {
-  const to = parse(href), url = embedded ? `#${to.setup || to.page}` : `${base}${to.page === 'index' ? '' : to.page + '.html'}${to.setup ? '#' + to.setup : ''}`;
+  const to = parse(href), url = embedded ? `#${to.setup || to.page}` : `${base}${to.page === 'index' ? '' : to.page + '.html'}${to.setup || to.pick ? '#' + (to.setup || to.pick) : ''}`;
   const replace = wasSetup && to.page === 'setups'; // stepping through cards or closing one is not a new history entry
   return show(to).then(() => { try { history[replace ? 'replaceState' : 'pushState'](null, '', url); } catch { /* sandboxed */ } }, () => { location.href = href; });
 }
