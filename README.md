@@ -2,7 +2,7 @@
 
 Karakter odaklı speedcube setup'ları üreten küp tuning atölyesi TPS Lab'in resmi web sitesi.
 
-**Canlı site:** https://kaanmetemalcok.github.io/TPS-Labs/
+**Canlı site:** https://tps-lab.net/
 
 ## Signature Series
 
@@ -58,7 +58,7 @@ Ardından `http://localhost:8000` adresini açın.
 ## Geliştirme notları
 
 - Dosya bağlantıları `?v=...` sürüm eki taşır. Bir dosyayı değiştirdiğinizde ona giden bağlantılardaki eki de güncelleyin, yoksa tarayıcı eski kopyayı gösterebilir.
-- `404.html`, `/TPS-Labs/` ile başlayan yollar kullanır. Alan adı veya repo adı değişirse bu yollar, canonical/OG adresleri, `sitemap.xml` ve `robots.txt` de güncellenmelidir.
+- `404.html`, site kökünden (`/`) başlayan yollar kullanır. Alan adı değişirse `CNAME`, bu yollar, canonical/OG adresleri, `sitemap.xml` ve `robots.txt` de güncellenmelidir.
 
 ## Lisans ve imza
 
